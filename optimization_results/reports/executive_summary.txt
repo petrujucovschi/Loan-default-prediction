@@ -1,0 +1,95 @@
+======================================================================
+LOAN DEFAULT PREDICTION - EXECUTIVE SUMMARY
+======================================================================
+
+Generated: 2026-01-21 21:54:17
+
+
+⚙️ MODEL TRAINING CONFIGURATION:
+----------------------------------------
+• Cross-Validation Folds: 5
+• Hyperparameter Tuning Trials: 100
+• Test Set Size: 20%
+
+
+🔧 PREPROCESSING STRATEGY:
+----------------------------------------
+Tree-based models (Decision Tree, RF, XGBoost, etc.):
+  • Missing values: Median imputation
+  • Outliers: None (trees are robust)
+  • Scaling: None (trees are scale-invariant)
+  • Encoding: Label encoding (ordinal)
+
+Distance/Linear models (SVM, KNN, Logistic Regression, Naive Bayes):
+  • Missing values: KNN imputation (k=5)
+  • Outliers: Winsorization (0.01-0.99)
+  • Scaling: RobustScaler
+  • Encoding: OneHot encoding
+
+
+📊 COST PARAMETERS USED:
+----------------------------------------
+• False Negative Cost (Missed Default): €7,500
+  - Represents 75% LGD on €10,000 unsecured loan
+• False Positive Cost (Rejected Good Loan): €2,000
+  - Represents lost revenue opportunity
+
+
+🏆 TOP PERFORMING MODELS:
+----------------------------------------
+
+1. LOWEST TOTAL COST: KNN
+   • Total Cost: €380,500
+   • Recall: 80.3%
+   • Accuracy: 94.9%
+   • False Negatives: 47 (missed defaults)
+   • False Positives: 14 (rejected good loans)
+   • Optimal Threshold: 0.10
+   • CV Recall: 53.7% (+/- 0.9%)
+   • Preprocessing: Distance/Linear (KNN, scaled, winsorized)
+
+2. HIGHEST RECALL: Bagging
+   • Recall: 95.0%
+   • Total Cost: €540,000
+   • False Negatives: 12
+
+3. BEST BALANCED (F1): KNN
+   • F1 Score: 86.2%
+   • Total Cost: €380,500
+
+
+📈 COMPLETE MODEL RANKING BY TOTAL COST:
+----------------------------------------
+Rank  Model                     Cost (€)        Recall     Accuracy   FN     FP    
+-------------------------------------------------------------------------------------
+1     KNN                       380,500         80.3       94.9       47     14    
+2     HistGradientBoosting      386,500         83.6       92.8       39     47    
+3     Gradient Boosting         466,000         76.5       93.4       56     23    
+4     Bagging                   540,000         95.0       80.1       12     225   
+5     Voting                    540,000         95.0       80.1       12     225   
+6     LightGBM                  541,500         94.5       80.3       13     222   
+7     Stacking                  547,500         94.5       80.0       13     225   
+8     Extra Trees               580,500         92.0       80.0       19     219   
+9     XGBoost                   611,500         89.5       80.1       25     212   
+10    Random Forest             626,000         88.2       80.2       28     208   
+11    AdaBoost                  677,500         84.5       80.1       37     200   
+12    Decision Tree             719,000         80.7       80.5       46     187   
+13    SVM                       932,500         65.1       80.0       83     155   
+14    Logistic Regression       1,235,000       42.0       80.0       138    100   
+15    Naive Bayes               1,317,000       38.7       78.4       146    111   
+
+
+💡 KEY RECOMMENDATIONS:
+----------------------------------------
+1. Deploy KNN for optimal cost efficiency
+2. Use threshold of 0.10 (not default 0.5)
+3. Model captures 80.3% of all defaults
+4. Expected annual savings vs baseline: significant reduction in default losses
+
+
+⚠️ RISK NOTES:
+----------------------------------------
+• 47 defaults will still be missed (unavoidable trade-off)
+• 14 good customers may be incorrectly rejected
+• Regular model retraining recommended (quarterly)
+• Human review suggested for borderline cases (probabilities 0.4-0.6)

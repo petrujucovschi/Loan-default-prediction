@@ -1,0 +1,101 @@
+LIME EXPLANATIONS FOR LOAN DEFAULT PREDICTIONS
+============================================================
+Model: XGBoost
+Configuration: 100 trials, 5-fold CV
+
+============================================================
+Case: True Positive
+------------------------------------------------------------
+📋 CASE TYPE: True Positive
+🎯 Prediction Probability: Default=91.0%, Good=9.0%
+
+
+🔴 FACTORS INCREASING DEFAULT RISK:
+   • DELINQ > 0.00: +0.226
+   • LOAN <= 11000.00: +0.053
+   • 117.67 < CLAGE <= 173.47: +0.043
+   • 0.00 < REASON <= 1.00: +0.022
+   • 1.00 < JOB <= 2.00: +0.012
+
+🟢 FACTORS DECREASING DEFAULT RISK:
+   • 30.83 < DEBTINC <= 34.82: -0.142
+   • DEROG <= 0.00: -0.118
+   • 48122.50 < MORTDUE <= 65019.00: -0.023
+   • 15.00 < CLNO <= 20.00: -0.020
+   • NINQ <= 0.00: -0.013
+
+📝 DECISION SUMMARY:
+   The model predicts DEFAULT with 91.0% confidence.
+
+============================================================
+Case: False Negative (CRITICAL)
+------------------------------------------------------------
+📋 CASE TYPE: False Negative (CRITICAL)
+🎯 Prediction Probability: Default=28.9%, Good=71.1%
+
+
+🔴 FACTORS INCREASING DEFAULT RISK:
+   • CLAGE <= 117.67: +0.123
+   • MORTDUE <= 48122.50: +0.034
+
+🟢 FACTORS DECREASING DEFAULT RISK:
+   • DELINQ <= 0.00: -0.227
+   • DEROG <= 0.00: -0.125
+   • 34.82 < DEBTINC <= 37.92: -0.056
+   • JOB <= 1.00: -0.038
+   • 1.00 < NINQ <= 2.00: -0.027
+   • 15.00 < CLNO <= 20.00: -0.020
+   • 3.00 < YOJ <= 7.00: -0.014
+   • LOAN > 23300.00: -0.014
+
+📝 DECISION SUMMARY:
+   The model predicts GOOD LOAN with 71.1% confidence.
+
+============================================================
+Case: True Negative
+------------------------------------------------------------
+📋 CASE TYPE: True Negative
+🎯 Prediction Probability: Default=5.9%, Good=94.1%
+
+
+🔴 FACTORS INCREASING DEFAULT RISK:
+   • MORTDUE <= 48122.50: +0.033
+   • 66698.00 < VALUE <= 89235.50: +0.031
+
+🟢 FACTORS DECREASING DEFAULT RISK:
+   • DELINQ <= 0.00: -0.225
+   • 30.83 < DEBTINC <= 34.82: -0.147
+   • DEROG <= 0.00: -0.128
+   • 173.47 < CLAGE <= 225.65: -0.062
+   • LOAN > 23300.00: -0.042
+   • YOJ > 12.00: -0.037
+   • JOB <= 1.00: -0.025
+   • REASON <= 0.00: -0.017
+
+📝 DECISION SUMMARY:
+   The model predicts GOOD LOAN with 94.1% confidence.
+
+============================================================
+Case: False Positive
+------------------------------------------------------------
+📋 CASE TYPE: False Positive
+🎯 Prediction Probability: Default=44.6%, Good=55.4%
+
+
+🔴 FACTORS INCREASING DEFAULT RISK:
+   • DEBTINC > 37.92: +0.351
+   • DELINQ > 0.00: +0.242
+   • CLAGE <= 117.67: +0.133
+   • LOAN <= 11000.00: +0.047
+   • YOJ <= 3.00: +0.045
+   • MORTDUE <= 48122.50: +0.027
+   • VALUE <= 66698.00: +0.020
+
+🟢 FACTORS DECREASING DEFAULT RISK:
+   • DEROG <= 0.00: -0.122
+   • 15.00 < CLNO <= 20.00: -0.026
+   • REASON <= 0.00: -0.018
+
+📝 DECISION SUMMARY:
+   The model predicts GOOD LOAN with 55.4% confidence.
+

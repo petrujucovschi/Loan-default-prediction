@@ -1,0 +1,68 @@
+{
+  "categorical_cols": [
+    "REASON",
+    "JOB"
+  ],
+  "numerical_cols": [
+    "LOAN",
+    "MORTDUE",
+    "VALUE",
+    "YOJ",
+    "DEROG",
+    "DELINQ",
+    "CLAGE",
+    "NINQ",
+    "CLNO",
+    "DEBTINC"
+  ],
+  "tree_feature_names": [
+    "LOAN",
+    "MORTDUE",
+    "VALUE",
+    "REASON",
+    "JOB",
+    "YOJ",
+    "DEROG",
+    "DELINQ",
+    "CLAGE",
+    "NINQ",
+    "CLNO",
+    "DEBTINC"
+  ],
+  "dl_feature_names": [
+    "LOAN",
+    "MORTDUE",
+    "VALUE",
+    "YOJ",
+    "DEROG",
+    "DELINQ",
+    "CLAGE",
+    "NINQ",
+    "CLNO",
+    "DEBTINC",
+    "REASON_DebtCon",
+    "REASON_HomeImp",
+    "JOB_Mgr",
+    "JOB_Office",
+    "JOB_Other",
+    "JOB_ProfExe",
+    "JOB_Sales",
+    "JOB_Self"
+  ],
+  "preprocessing_strategy": {
+    "tree_based": {
+      "missing_numeric": "median",
+      "missing_categorical": "mode or Missing",
+      "outliers": "none",
+      "scaling": "none",
+      "encoding": "label (ordinal)"
+    },
+    "distance_linear": {
+      "missing_numeric": "KNN (k=5)",
+      "missing_categorical": "mode or Missing",
+      "outliers": "winsorization (0.01-0.99)",
+      "scaling": "RobustScaler",
+      "encoding": "OneHot"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "RANDOM_STATE": 42,
+  "CV_FOLDS": 5,
+  "N_TRIALS": 100,
+  "COST_FN": 7500,
+  "COST_FP": 2000,
+  "TEST_SIZE": 0.2,
+  "THRESHOLD_MIN": 0.1,
+  "THRESHOLD_MAX": 0.9,
+  "THRESHOLD_STEP": 0.001,
+  "MIN_ACCURACY_CONSTRAINT": 0.8,
+  "SHAP_SAMPLE_SIZE": 100,
+  "LIME_NUM_FEATURES": 10,
+  "TOP_N_FEATURES": 10,
+  "KNN_IMPUTER_NEIGHBORS": 5,
+  "WINSORIZE_LOWER": 0.01,
+  "WINSORIZE_UPPER": 0.99,
+  "PREPROCESSING_STRATEGY": {
+    "tree_based_models": [
+      "Decision Tree",
+      "Random Forest",
+      "Extra Trees",
+      "Gradient Boosting",
+      "HistGradientBoosting",
+      "AdaBoost",
+      "Bagging",
+      "XGBoost",
+      "LightGBM"
+    ],
+    "distance_linear_models": [
+      "Logistic Regression",
+      "SVM",
+      "KNN",
+      "Naive Bayes"
+    ],
+    "tree_based": {
+      "missing_numeric": "median",
+      "missing_categorical": "mode or Missing",
+      "outliers": "none",
+      "scaling": "none",
+      "encoding": "label (ordinal)"
+    },
+    "distance_linear": {
+      "missing_numeric": "KNN (k=5)",
+      "missing_categorical": "mode or Missing",
+      "outliers": "winsorization (0.01-0.99)",
+      "scaling": "RobustScaler",
+      "encoding": "OneHot"
+    }
+  }
+}
